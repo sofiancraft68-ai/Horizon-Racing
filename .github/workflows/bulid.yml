@@ -38,7 +38,7 @@ jobs:
             echo "Found: $HTML_FILE"
             cp "$HTML_FILE" www/index.html
           else
-            echo "ERROR: index.html not found anywhere in the repo! Files present:"
+            echo "ERROR: index.html not found!"
             ls -la
             exit 1
           fi
@@ -54,16 +54,13 @@ jobs:
           }
           EOF
 
-      - name: Add Android platform
-        run: npx cap add android
+      - name: Add and Sync Android
+        run: |
+          npx cap add android
+          npx cap sync android
+          chmod +x android/gradlew
 
-      - name: Sync Capacitor
-        run: npx cap sync android
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x android/gradlew
-
-      - name: Horizon Racing APK
+      - name: Build APK
         working-directory: android
         run: ./gradlew assembleDebug
 
@@ -72,4 +69,3 @@ jobs:
         with:
           name: horizon-racing-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-```[cite: 1]
