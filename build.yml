@@ -22,7 +22,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Install Capacitor
         run: |
@@ -39,8 +39,8 @@ jobs:
         run: |
           cat > capacitor.config.json << 'EOF'
           {
-            "appId": "com.craftrunner.game",
-            "appName": "Craft Runner 3D",
+            "appId": "com.horizonracing.game",
+            "appName": "Horizon Racing",
             "webDir": "www",
             "bundledWebRuntime": false
           }
@@ -55,7 +55,7 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x android/gradlew
 
-      - name: Build debug APK
+      - name: Horizon Racing APK
         working-directory: android
         run: ./gradlew assembleDebug
 
