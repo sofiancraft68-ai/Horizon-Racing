@@ -33,7 +33,15 @@ jobs:
       - name: Prepare www folder
         run: |
           mkdir -p www
-          cp index.html www/index.html
+          HTML_FILE=$(find . -maxdepth 4 -iname "index.html" -not -path "./node_modules/*" -not -path "./www/*" -not -path "./.git/*" | head -n 1)
+          if [ -n "$HTML_FILE" ]; then
+            echo "Found: $HTML_FILE"
+            cp "$HTML_FILE" www/index.html
+          else
+            echo "ERROR: index.html not found anywhere in the repo! Files present:"
+            ls -la
+            exit 1
+          fi
 
       - name: Create capacitor config
         run: |
@@ -62,5 +70,6 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: craft-runner-apk
+          name: horizon-racing-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+```[cite: 1]
