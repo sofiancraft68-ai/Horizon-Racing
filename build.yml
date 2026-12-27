@@ -33,15 +33,7 @@ jobs:
       - name: Prepare www folder
         run: |
           mkdir -p www
-          HTML_FILE=$(find . -maxdepth 4 -iname "index.html" -not -path "./node_modules/*" -not -path "./www/*" -not -path "./.git/*" | head -n 1)
-          if [ -n "$HTML_FILE" ]; then
-            echo "Found: $HTML_FILE"
-            cp "$HTML_FILE" www/index.html
-          else
-            echo "ERROR: index.html not found!"
-            ls -la
-            exit 1
-          fi
+          cp horizon_racing.html www/index.html
 
       - name: Create capacitor config
         run: |
